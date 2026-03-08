@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>C 8 Марта!</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Добавим небольшой стиль для плавной смены фото */
+        .gallery img {
+            transition: all 0.5s ease;
+        }
+        
+        .gallery img.changed {
+            transform: scale(1.05);
+            box-shadow: 0 25px 35px rgba(212, 78, 108, 0.5), 0 0 0 6px #fff, 0 0 0 12px #ffd700;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>С 8 марта!</h1>
+    <p>Спасибо за заботу любовь и поддержку</p>
+</header>
+
+<section class="gallery">
+    <img id="mainImage" src="https://i.pinimg.com/originals/d3/e7/0a/d3e70a400678469d8896a9cba7a68c8b.jpg?nii=t" alt="Поздравительное фото">
+</section>
+
+<section class="cards">
+    <div class="card">
+        <h2>Дядя Стёпа</h2>
+        <p>Ты всегда рядом</p>
+    </div>
+</section>
+
+<button class="surprise-btn" id="surpriseButton">Открыть сюрприз</button>
+<div class="surprise" id="surpriseMessage">
+    Ты самая лучшая!
+</div>
+
+<script>
+    let isFirstImage = true;
+    const imageElement = document.getElementById('mainImage');
+    const surpriseMessage = document.getElementById('surpriseMessage');
+    const button = document.getElementById('surpriseButton');
+    
+    // Сохраняем оригинальное фото
+    const originalImage = "https://i.pinimg.com/originals/d3/e7/0a/d3e70a400678469d8896a9cba7a68c8b.jpg?nii=t";
+    const newImage = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-Gn_dPYdNTOjt7eUOzY2R1JnBQZPS-WHiYQ&s";
+    
+    button.addEventListener('click', function() {
+        // Меняем фото
+        if (isFirstImage) {
+            imageElement.src = newImage;
+            imageElement.classList.add('changed');
+            button.textContent = 'Вернуть фото';
+            surpriseMessage.classList.add('show');
+        } else {
+            imageElement.src = originalImage;
+            imageElement.classList.remove('changed');
+            button.textContent = 'Открыть сюрприз';
+            surpriseMessage.classList.remove('show');
+        }
+        
+        isFirstImage = !isFirstImage;
+        
+        // Добавляем эффект pulsation на кнопку при клике
+        button.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+            button.style.transform = '';
+        }, 200);
+    });
+</script>
+
+</body>
+</html>
